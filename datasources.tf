@@ -19,12 +19,15 @@ data "aws_iam_policy_document" "assume_role" {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
 
-      values = [
-        for repo in var.github_repositories : [
-          "repo:${var.github_org}/${repo}:*",
-          "repo:${var.github_org}@${var.github_org_id}/${repo}@${var.github_repo_id}:*"
+      values = length(var.github_repository_name_ids) > 0 ? flatten([
+        for repo, id in var.github_repository_name_ids : [
+          "repo:${var.github_org}@${var.github_org_id}/${repo}@${id}:*"
         ]
-      ]
+        ]) : flatten([
+        for repo in var.github_repositories : [
+          "repo:${var.github_org}/${repo}:*"
+        ]
+      ])
     }
 
   }

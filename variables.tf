@@ -21,9 +21,22 @@ variable "github_org" {
   type        = string
 }
 
+variable "github_org_id" {
+  description = "GitHub organisation ID for immutable sub claim."
+  type        = string
+  default     = "*"
+}
+
 variable "github_repositories" {
-  description = "List of GitHub repository names."
+  description = "List of GitHub repository names. Used for OIDC subject claim when github_repository_name_ids is not provided. This is the default for backwards compatibility."
   type        = list(string)
+  default     = []
+}
+
+variable "github_repository_name_ids" {
+  description = "Map of GitHub repository names to their IDs for immutable sub claim. When provided (non-empty), this takes precedence over github_repositories. Use this for more secure, immutable OIDC subject claims."
+  type        = map(string)
+  default     = {}
 }
 
 variable "create_role" {
@@ -72,16 +85,4 @@ variable "iam_role_path" {
   default     = "/"
   description = "Path to the IAM role."
   type        = string
-}
-
-variable "github_org_id" {
-  description = "GitHub organisation ID for immutable sub claim."
-  type        = string
-  default     = "*"
-}
-
-variable "github_repo_id" {
-  description = "GitHub repository ID for immutable sub claim."
-  type        = string
-  default     = "*"
 }
