@@ -20,7 +20,10 @@ data "aws_iam_policy_document" "assume_role" {
       variable = "token.actions.githubusercontent.com:sub"
 
       values = [
-        for repo in var.github_repositories : "repo:${var.github_org}/${repo}:*"
+        for repo in var.github_repositories : [
+          "repo:${var.github_org}/${repo}:*",
+          "repo:${var.github_org}@${var.github_org_id}/${repo}@${var.github_repo_id}:*"
+        ]
       ]
     }
 

@@ -73,3 +73,15 @@ variable "iam_role_path" {
   description = "Path to the IAM role."
   type        = string
 }
+
+variable "github_org_id" {
+  description = "GitHub organisation ID for immutable sub claim."
+  type        = string
+  default     = "*"
+}
+
+variable "github_repo_id" {
+  description = "GitHub repository ID for immutable sub claim."
+  type        = string
+  default     = "*"
+}
