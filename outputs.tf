@@ -3,6 +3,6 @@ output "iam_role" {
 }
 
 output "assume_role_policy" {
-  value       = data.aws_iam_policy_document.assume_role.json
+  value       = local.assume_role_policy
   description = "The assume role policy document for the IAM role."
 }

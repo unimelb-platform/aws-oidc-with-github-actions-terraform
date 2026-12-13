@@ -11,7 +11,7 @@ resource "aws_iam_role" "github" {
 
   name                 = var.iam_role_name
   description          = var.iam_role_description
-  assume_role_policy   = data.aws_iam_policy_document.assume_role.json
+  assume_role_policy   = local.assume_role_policy
   max_session_duration = var.max_session_duration
   path                 = var.iam_role_path
 }
